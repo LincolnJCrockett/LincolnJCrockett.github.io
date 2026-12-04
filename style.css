@@ -100,6 +100,7 @@ footer {
 footer .container {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 0.25rem 1.25rem;
 }
 
@@ -130,19 +131,67 @@ footer a {
   right: 0;
 }
 
-/* Penrose rhombs. The stroke in the page color makes the gaps between tiles. */
+/* Penrose rhombs. The stroke in the page color makes the gaps between tiles.
+   Each tile is placed with a CSS transform, which animates during a shuffle. */
 .tile {
+  --move: transform 1.4s cubic-bezier(0.65, 0, 0.35, 1) var(--move-delay, 0s);
   fill: var(--tile-color);
   stroke: var(--bg);
   stroke-width: 4px;
   stroke-linejoin: round;
-  transition: fill 1.5s ease; /* fade-out speed, after the cursor leaves */
+  transform-box: view-box;
+  transform-origin: 0 0;
+  transition: fill 1.5s ease, var(--move); /* fill: fade-out speed after the cursor leaves */
 }
 
 /* Lighter shade that fades in over the whole tile on hover */
 .tile:hover {
   fill: var(--tile-light);
-  transition: fill 0.4s ease; /* fade-in speed */
+  transition: fill 0.4s ease, var(--move); /* fill: fade-in speed */
+}
+
+/* Tiles that don't fit the new pattern shrink away and can't be hovered */
+.tile.leaving {
+  pointer-events: none;
+}
+
+/* Shuffle button (two arrows in a circle) */
+.shuffle-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin-left: auto;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.shuffle-button:hover,
+.shuffle-button:focus-visible {
+  color: var(--text);
+  border-color: var(--muted);
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.shuffle-button svg {
+  width: 22px;
+  height: 22px;
+}
+
+.shuffle-button.spinning svg {
+  animation: spin 0.7s ease;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 /* Thinner gaps for the small tiles on phones */
