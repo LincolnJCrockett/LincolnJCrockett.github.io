@@ -131,14 +131,12 @@ footer a {
   right: 0;
 }
 
-/* Penrose rhombs. The stroke in the page color makes the gaps between tiles.
+/* Penrose rhombs. Each tile is drawn slightly smaller than its spot, so the
+   background shows through as the gaps between tiles (see tileGap in tiles.js).
    Each tile is placed with a CSS transform, which animates during a shuffle. */
 .tile {
   --move: transform 1.4s cubic-bezier(0.65, 0, 0.35, 1) var(--move-delay, 0s);
   fill: var(--tile-color);
-  stroke: var(--bg);
-  stroke-width: 4px;
-  stroke-linejoin: round;
   transform-box: view-box;
   transform-origin: 0 0;
   transition: fill 1.5s ease, var(--move); /* fill: fade-out speed after the cursor leaves */
@@ -150,7 +148,7 @@ footer a {
   transition: fill 0.4s ease, var(--move); /* fill: fade-in speed */
 }
 
-/* Tiles that don't fit the new pattern shrink away and can't be hovered */
+/* Tiles that don't fit the new pattern fly away and can't be hovered */
 .tile.leaving {
   pointer-events: none;
 }
@@ -194,9 +192,3 @@ footer a {
   }
 }
 
-/* Thinner gaps for the small tiles on phones */
-@media (max-width: 700px) {
-  .tile {
-    stroke-width: 2px;
-  }
-}
