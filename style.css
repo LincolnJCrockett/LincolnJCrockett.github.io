@@ -33,6 +33,14 @@ body {
   line-height: 1.65;
   /* Keep page content clear of the side boards */
   padding: 0 var(--board-width);
+  /* Keep the footer at the bottom of short pages */
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1;
 }
 
 .container {
@@ -41,9 +49,279 @@ body {
   padding: 0 1.25rem;
 }
 
+/* Top navigation */
+header {
+  padding: 1.5rem 0 0;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  font-size: 0.95rem;
+}
+
+nav a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+nav a:hover,
+nav a[aria-current="page"] {
+  color: var(--text);
+}
+
+nav a[aria-current="page"] {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
 /* Main content */
 main {
-  padding: 5rem 0 3rem;
+  padding: 3.5rem 0 3rem;
+}
+
+/* Shared page layout, used on every page.
+   - Page title with a short grey lede under it.
+   - Sections labeled with small letterspaced capitals over a rule, so they
+     organize the page without competing with item names.
+   - Items as two-column rows: name and a grey subtitle on the left, dates
+     right-aligned so they scan as a column. */
+.page-title {
+  margin: 0;
+}
+
+.lede {
+  color: var(--muted);
+  margin: 0.4rem 0 0;
+}
+
+.section {
+  margin-top: 2.75rem;
+}
+
+.section > h2 {
+  margin: 0 0 0.25rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--text);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.section > p {
+  margin: 0.9rem 0 0;
+}
+
+.item + .item {
+  border-top: 1px solid var(--border);
+}
+
+.item-head {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 1.5rem;
+  padding: 0.85rem 0;
+}
+
+.item-title {
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.item-date {
+  font-size: 0.9rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+  line-height: 1.6;
+}
+
+.item-sub {
+  grid-column: 1;
+  font-size: 0.95rem;
+  color: var(--muted);
+  line-height: 1.45;
+  margin-top: 0.15rem;
+}
+
+.item-body {
+  padding: 0 0 1.1rem;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.item-body > :first-child {
+  margin-top: 0;
+}
+
+.item-body > :last-child {
+  margin-bottom: 0;
+}
+
+.item-body ul {
+  margin: 0.1rem 0 0.75rem;
+  padding-left: 1.1rem;
+}
+
+.item-body li + li {
+  margin-top: 0.35rem;
+}
+
+.item-body li::marker {
+  color: var(--muted);
+}
+
+.item-body img {
+  display: block;
+  max-width: 100%;
+  border-radius: 8px;
+  margin: 0.25rem 0 1rem;
+}
+
+/* Expandable items (resume). The row is clickable, highlights on hover, and
+   has a chevron that turns when open. details.js animates the opening. */
+.entry > summary {
+  margin: 0 -0.75rem;
+  padding: 0.85rem 2.25rem 0.85rem 0.75rem;
+  border-radius: 6px;
+  cursor: pointer;
+  list-style: none;
+  position: relative;
+  transition: background 0.2s ease;
+}
+
+.entry > summary::-webkit-details-marker,
+.sub > summary::-webkit-details-marker {
+  display: none;
+}
+
+.entry > summary:hover {
+  background: rgba(0, 0, 0, 0.035);
+}
+
+.entry > summary::after,
+.sub > summary::after {
+  content: "";
+  position: absolute;
+  right: 0.9rem;
+  top: 1.35rem;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-right: 1.5px solid var(--muted);
+  border-bottom: 1.5px solid var(--muted);
+  transform: rotate(45deg);
+  transition: transform 0.25s ease, top 0.25s ease;
+}
+
+.entry[open]:not(.closing) > summary::after {
+  transform: rotate(-135deg);
+  top: 1.55rem;
+}
+
+/* Smaller, quieter expandable rows inside an entry (e.g. honors, courses) */
+.sub {
+  margin-top: 0.4rem;
+}
+
+.sub > summary {
+  display: inline-block;
+  position: relative;
+  padding-right: 1.1rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  cursor: pointer;
+  list-style: none;
+}
+
+.sub > summary:hover {
+  color: var(--text);
+}
+
+.sub > summary::after {
+  right: 0.1rem;
+  top: 0.5rem;
+  width: 0.32rem;
+  height: 0.32rem;
+}
+
+.sub[open]:not(.closing) > summary::after {
+  transform: rotate(-135deg);
+  top: 0.7rem;
+}
+
+.sub-body {
+  padding: 0.3rem 0 0.2rem;
+}
+
+.sub-body ul {
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  .item-head {
+    grid-template-columns: 1fr;
+  }
+  .item-date {
+    text-align: left;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .entry > summary:hover {
+    background: rgba(255, 255, 255, 0.05);
+  }
+}
+
+/* Blog: post titles are links but keep the item-title look */
+a.item-title {
+  color: var(--text);
+  text-decoration: none;
+}
+
+a.item-title:hover {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.subscribe {
+  margin: 0.75rem 0 0;
+  font-size: 0.95rem;
+}
+
+/* Home page */
+.hero {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+}
+
+.hero h1 {
+  margin: 0;
+}
+
+.hero .lede {
+  font-size: 1.05rem;
+}
+
+@media (max-width: 600px) {
+  .hero {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+  }
+}
+
+.empty {
+  color: var(--muted);
+  font-style: italic;
 }
 
 h1 {
@@ -65,12 +343,6 @@ a {
   color: var(--muted);
 }
 
-.intro {
-  display: flex;
-  align-items: center;
-  gap: 2.5rem;
-}
-
 .headshot {
   display: block;
   width: 260px;
@@ -78,15 +350,6 @@ a {
   flex-shrink: 0;
   object-fit: cover;
   border-radius: 8px;
-}
-
-/* Stack photo above the name on narrow (phone) screens */
-@media (max-width: 600px) {
-  .intro {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 1.5rem;
-  }
 }
 
 /* Footer */
