@@ -30,12 +30,13 @@ jobs:
 
       - name: Commit if the post list changed
         run: |
-          if git diff --quiet -- blog.html; then
+          git add -N scripts/blog-posts.json
+          if git diff --quiet -- blog.html scripts/blog-posts.json; then
             echo "No new posts."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add blog.html
+          git add blog.html scripts/blog-posts.json
           git commit -m "Update blog posts from Substack"
           git push
