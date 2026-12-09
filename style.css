@@ -49,14 +49,27 @@ main {
   padding: 0 1.25rem;
 }
 
-/* Top navigation */
+/* Top navigation: stays at the top of the screen while scrolling.
+   A hairline appears under it once the page is scrolled (details.js adds
+   the "scrolled" class). */
 header {
-  padding: 1.5rem 0 0;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  padding: 1rem 0;
+  background: var(--bg);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s ease;
+}
+
+header.scrolled {
+  border-bottom-color: var(--border);
 }
 
 nav {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 0.25rem 1.5rem;
   font-size: 0.95rem;
 }
@@ -78,7 +91,7 @@ nav a[aria-current="page"] {
 
 /* Main content */
 main {
-  padding: 3.5rem 0 3rem;
+  padding: 3rem 0 3rem;
 }
 
 /* Shared page layout, used on every page.

@@ -1,5 +1,14 @@
-// Animates expandable items (<details class="entry"> and <details class="sub">)
-// so they slide open and closed instead of jumping.
+// Small page behaviors shared by every page:
+// - Shows a hairline under the sticky nav once the page is scrolled.
+// - Animates expandable items (<details class="entry"> and <details class="sub">)
+//   so they slide open and closed instead of jumping.
+
+const siteHeader = document.querySelector("header");
+if (siteHeader) {
+  const markScrolled = () => siteHeader.classList.toggle("scrolled", window.scrollY > 4);
+  window.addEventListener("scroll", markScrolled, { passive: true });
+  markScrolled();
+}
 
 const DURATION = 280; // ms
 const EASING = "cubic-bezier(0.2, 0, 0, 1)"; // quick start, gentle finish

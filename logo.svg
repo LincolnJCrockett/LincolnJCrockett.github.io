@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Penrose star decagon: 5 thick rhombs meeting in a star, with 5 thin
+       rhombs in the notches. 3-colored like the side tiles, so no two
+       tiles sharing an edge match. -->
+  <g stroke="#fdf8e4" stroke-width="1.2" stroke-linejoin="round">
+    <polygon points="32.00,32.00 20.92,16.75 32.00,1.50 43.08,16.75" fill="#C65651" />
+    <polygon points="32.00,32.00 43.08,16.75 61.01,22.57 49.93,37.82" fill="#58AA4B" />
+    <polygon points="32.00,32.00 49.93,37.82 49.93,56.68 32.00,50.85" fill="#C65651" />
+    <polygon points="32.00,32.00 32.00,50.85 14.07,56.68 14.07,37.82" fill="#58AA4B" />
+    <polygon points="32.00,32.00 14.07,37.82 2.99,22.57 20.92,16.75" fill="#4C7FBA" />
+    <polygon points="43.08,16.75 32.00,1.50 49.93,7.32 61.01,22.57" fill="#4C7FBA" />
+    <polygon points="49.93,37.82 61.01,22.57 61.01,41.43 49.93,56.68" fill="#4C7FBA" />
+    <polygon points="32.00,50.85 49.93,56.68 32.00,62.50 14.07,56.68" fill="#4C7FBA" />
+    <polygon points="14.07,37.82 14.07,56.68 2.99,41.43 2.99,22.57" fill="#C65651" />
+    <polygon points="20.92,16.75 2.99,22.57 14.07,7.32 32.00,1.50" fill="#58AA4B" />
+  </g>
+</svg>
